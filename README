@@ -1,0 +1,125 @@
+# 🐱 CatAI — DIY Cat Recognition (No ML Libraries)
+
+A small **from-scratch image recognition project** written in Python.  
+This project can learn to distinguish **cats vs. non-cats** using simple image features and a self-built learning algorithm — **no TensorFlow, no PyTorch, no scikit-learn**.
+
+Just Python, math and vibes 😼
+
+---
+
+## ✨ Features
+
+- ✅ Train a model to recognize cats in images
+- 🧠 Custom learning algorithm (Perceptron)
+- 🖼️ Simple feature extraction (edges, brightness, contrast)
+- 🚫 No external ML frameworks
+- 🌐 Auto-download training images via free APIs
+- 📂 Clean & simple project structure
+
+---
+
+## 📁 Project Structure
+
+```txt
+cat_ai/
+│
+├─ main.py                # Train model + test image
+├─ model.py               # Perceptron implementation
+├─ features.py            # Image feature extraction
+├─ detector.py            # Cat / not-cat detection
+│
+├─ download_cats.py       # Downloads cat images (TheCatAPI)
+├─ download_not_cat.py    # Downloads non-cat images (BoringAPI)
+│
+├─ data/
+│   ├─ cat/               # Cat training images
+│   └─ not_cat/           # Non-cat training images
+│
+├─ test_images/
+│   └─ test1.jpg          # Image to test the model
+│
+└─ README.md
+🧠 How It Works
+Images are converted to grayscale and resized
+
+Simple features are extracted:
+
+average brightness
+
+contrast (variance)
+
+edge density
+
+horizontal & vertical gradients
+
+A custom Perceptron learns weights for these features
+
+The model predicts whether an image contains a cat
+
+No magic — fully explainable.
+
+📦 Requirements
+Install required libraries:
+
+pip install numpy pillow requests
+Python 3.10+ recommended.
+
+🐱 Download Training Data
+Download cat images
+
+python download_cats.py
+Download non-cat images
+
+python download_not_cat.py
+Images will automatically be saved to:
+
+
+data/cat/
+data/not_cat/
+🚀 Train & Test
+Start training and test an image:
+
+python main.py
+Example output:
+
+🐱 Cat detected! Score: 0.72
+❌ No cat detected. Score: -0.31
+📊 Tips for Better Accuracy
+Use a balanced dataset (similar amount of cat & non-cat images)
+
+Add dogs and cat-like objects to not_cat
+
+Increase training epochs
+
+Adjust detection threshold (score > 0.2 works well)
+
+⚠️ Limitations
+This is not deep learning
+
+No object localization (yet)
+
+No multiple object detection
+
+Designed for learning & experimentation
+
+🔮 Possible Improvements
+🔲 Sliding-window cat localization
+
+🐶 Multi-class detection (cat / dog / human)
+
+💾 Save & load trained models
+
+🖼️ GUI for image annotation
+
+📊 Visualize confidence scores
+
+❤️ Why This Exists
+This project was built to understand how image recognition works internally, without relying on large frameworks.
+
+If you want to learn, not just use AI — this is for you.
+
+📜 License
+MIT License
+Feel free to use, modify and experiment.
+
+Made with 🐾, Python and curiosity.
